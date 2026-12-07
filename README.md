@@ -56,7 +56,11 @@ The next tests used a Qwen4 DFlash2 drafter and CUDA graphs at 160K context.
 The NVFP4+DFlash2 deployment was the strongest local result. All nine streams
 completed successfully. A larger-input run using approximately 4K input tokens
 and a 2K output probe measured 64.16 tok/s single-stream and 370.56 tok/s at
-full nine-stream capacity.
+full nine-stream capacity. These are the snappiest usable configurations we've been able to achieve.
+
+Note: We've done upto 24 streams (8 per spark). Although aggregated tokenrate climbs 
+slightly, and things obviously slow down per-stream basis. They may not seem very responsive and 
+only usable for automated agentic tasks as an llm endpoint server. 
 
 ## What the results suggest
 
