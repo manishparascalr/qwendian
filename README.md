@@ -1,4 +1,9 @@
-# Evaluating Qwen4 on a Three-Node DGX Spark Cluster
+# The World's fastest Qwen-dian
+### Qwen4 benchmark configuration examples, 06 Dec 2026
+
+We created and customized a 3x DGX Spark Cluster. The three nodes are in a triangle-mesh over connectx7 cables physically. This repo is a summary of our attempts over the past six months to continuously run better and faster. Hopefully, this will be useful to all.
+
+## Evaluating Qwen4 on a Three-Node DGX Spark Cluster
 
 Qwen4-35B-A3B looked promising for a small DGX Spark cluster: a relatively
 small active MoE footprint, long-context support, and native speculative
