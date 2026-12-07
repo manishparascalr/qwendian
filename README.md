@@ -68,10 +68,11 @@ only usable for automated agentic tasks as an llm endpoint server.
    beneficial. MTP=2 was slower than MTP=1 in the 130K/9-stream comparison.
 2. DFlash2 produced a larger single-stream improvement than stock MTP in this
    environment.
-3. NVFP4+DFlash2 was the best tested Qwen4 combination at 160K context.
-4. Qwen3.8-Flash still achieved the highest measured workload accuracy, 8/8
+3. NVFP4+DFlash2 was the best tested Qwen4 combination at 160K context. Apples-to-apples,
+   NVFP4+DFlash2 loses ~1% on accuracy/perplexity/etc. with respect to FP8+DFlash2.
+5. Qwen3.8-Flash still achieved the highest measured workload accuracy, 8/8
    versus 6/8 for the Qwen4 runs.
-5. Qwen4 had higher per-stream throughput in the optimized run, but the
+6. Qwen4 had higher per-stream throughput in the optimized run, but the
    configured capacities were different, so aggregate results need context.
 
 ## Caveats
