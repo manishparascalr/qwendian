@@ -1,5 +1,6 @@
-# The World's fastest Qwen-dian, 06 Dec 2026
-# Qwen4 benchmark configuration examples
+# The World's fastest Qwen-dian
+## 06 Dec 2026
+## Qwen4 benchmark configuration examples
 
 These files are templates only. Replace every angle-bracket placeholder with
 local values before use. They intentionally contain no private IP addresses,
