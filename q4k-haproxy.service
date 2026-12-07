@@ -1,0 +1,19 @@
+# q4k-haproxy.service - static unit: started/stopped by q4k-serve.sh, never boot-enabled.
+# HAProxy instance for the q4k pool on :4000, fully separate from the
+# distro haproxy.service running q3k on :4000 (own config, pidfile, runtime
+# dir and admin socket - a restart of one never touches the other).
+[Unit]
+Description=HAProxy LB for the Qwen4 pool (:4000, managed by q4k-serve.sh)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=notify
+RuntimeDirectory=haproxy-q4k
+RuntimeDirectoryMode=0755
+ExecStartPre=/usr/sbin/haproxy -Ws -c -f /etc/haproxy/haproxy-qwen4k.cfg -p /run/haproxy-q4k.pid
+ExecStart=/usr/sbin/haproxy -Ws -f /etc/haproxy/haproxy-qwen4k.cfg -p /run/haproxy-q4k.pid -S /run/haproxy-q4k/admin.sock
+ExecReload=/bin/kill -USR2 $MAINPID
+KillMode=mixed
+Restart=on-failure
+RestartSec=5

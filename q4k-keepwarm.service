@@ -1,0 +1,14 @@
+# q4k-keepwarm.service - static unit: started/stopped by q4k-serve.sh, never boot-enabled.
+# Keep-warm pings to the :8000 engines + Spark C swap gate (see q4k-keepwarm.sh header).
+[Unit]
+Description=q4k keep-warm pings + Spark C swap gate (managed by q4k-serve.sh)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=<USER>
+ExecStart=/home/<USER>/WorkingConfig/q4k-keepwarm.sh
+Restart=on-failure
+RestartSec=5
+Nice=10
