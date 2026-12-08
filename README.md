@@ -55,7 +55,7 @@ The next tests used a Qwen4 DFlash2 drafter and CUDA graphs at 160K context.
 | FP8 + DFlash2, CUDA graphs | 7 | 50.29 | 159.50 | 221.33 | 34.40 | 6/8 |
 | NVFP4 + DFlash2, CUDA graphs | 7 | 66.35 | 182.80 | 362.86 | 50.41 | 6/8 |
 
-** Can we go even higher? A tad, since the above numbers are with thermal throttling the clock of the dgx sparks at 2300. **
+**_Can we go even higher?_** A tad, since the above numbers are with thermal throttling the clock of the dgx sparks at 2300.
 
 The NVFP4+DFlash2 deployment was the strongest local result. All nine streams
 completed successfully. A larger-input run using approximately 4K input tokens
