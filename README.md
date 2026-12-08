@@ -3,7 +3,9 @@
 
 We created and customized a 3x DGX Spark Cluster. The three nodes are in a triangle-mesh over connectx7 cables physically. This repo is a summary of our attempts over the past six months to continuously run better and faster. Hopefully, this will be useful to all.
 
-## Evaluating Qwen4 on a Three-Node DGX Spark Cluster
+## Evaluating One Qwen After Another 
+
+Over the summer, Qwen 3.6 captured all our attention. On our Three-Node DGX Spark Cluster, it served as an LLM endpoint in many versions. We tried various combinations, and later switched to Qwen3.8. This proved to be initially clunky. It was only when Qwen3.8-flash-next ultrafast came around that it was usable. The best operating version was at 150B parameters, and we're only "reluctantly downgrading" to 35B in Qwen4 now. 
 
 Qwen4-35B-A3B looked promising for a small DGX Spark cluster: a relatively
 small active MoE footprint, long-context support, and native speculative
@@ -89,8 +91,7 @@ local performance expectations.
 
 ## Configuration examples
 
-The example files in this directory show the important settings without
-exposing private addresses, usernames, cache paths, or hostnames. Replace
+The example files in this directory show the important settings. Replace
 every angle-bracket placeholder with local values before use.
 
 - `q4k-highload.env.example` — model, context, stream, KV, and draft settings
